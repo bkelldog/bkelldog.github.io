@@ -14,8 +14,8 @@ description: For writing, philosophic and technical.
 <ul class="post-list">
 {% for note in collections.notebook | sort(true, false, "date") %}
   <li class="flex-column">
-    <a href="{{ note.url }}" class="red-type" style="align-self: flex-start;">{{ note.data.title }}</a>
-    <p class="post-desc" style="align-self: flex-end;">{{ note.data.description }}</p>
+    <a href="{{ note.url }}" class="red-type">{{ note.data.title }}</a>
+    <p class="post-desc">{{ note.data.description }}</p>
   </li>
 {% endfor %}
 </ul>
