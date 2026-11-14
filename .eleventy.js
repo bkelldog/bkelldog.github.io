@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const footnote = require("markdown-it-footnote");
 const markdownIt = require("markdown-it");
 const md = markdownIt({
@@ -235,6 +237,21 @@ module.exports = function (eleventyConfig) {
 
     return fallback(slug);
   });
+
+  // Shortcode to help compress CSS into a single HTML page
+  eleventyConfig.addShortcode("inlineCSS", function (...files) {
+    const css = files
+      .filter(Boolean)
+      .map(file => fs.readFileSync(path.join("source/css", file), "utf8"))
+      .join("\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "") // strip comments
+      .replace(/\s+/g, " ")             // collapse whitespace
+      .trim();
+    return `<style>${css}</style>`;
+  });
+
+  // Rebuild pages when CSS changes, since some of it is now baked into the HTML
+  eleventyConfig.addWatchTarget("source/css/");
 
   return {
     dir: {

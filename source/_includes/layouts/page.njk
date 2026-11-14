@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ site.title }}</title>
+    {% if embedCSS %}
+    {% inlineCSS "global.css", "header.css", css %}
+    {% else %}
     <link rel="stylesheet" href="/css/global.css">
+    {% endif %}
     <link rel="icon" type="image/svg+xml" href="{{ site.favicon }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ site.favicon }}">
 
@@ -24,7 +28,7 @@
 
     {% block head %}{% endblock %}
 
-    {% if css %}
+    {% if css and not embedCSS %}
     <link rel="stylesheet" href="/css/{{ css }}">
     {% endif %}
   </head>

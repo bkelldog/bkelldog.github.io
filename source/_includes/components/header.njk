@@ -1,5 +1,7 @@
 <header class="site-header">
+  {% if not embedCSS %}
   <link rel="stylesheet" href="/css/header.css">
+  {% endif %}
   {%  if site.navLinks %}
   <nav>
     <ul class="nav-links flex-row">
