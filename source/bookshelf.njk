@@ -7,8 +7,7 @@ permalink: /bookshelf/index.html
 {% macro entry(book) %}
 <li class="entry" id="{{ book.page.fileSlug }}">
   <p class="entry-line">
-    <cite class="entry-title">{{ book.data.title }}</cite>
-    <span class="leader" aria-hidden="true"></span>
+    <span class="entry-head"><cite class="entry-title">{{ book.data.title }}</cite><span class="leader" aria-hidden="true"></span></span>
     <span class="entry-year">{{ book.data.published }}</span>
   </p>
   <p class="entry-meta">

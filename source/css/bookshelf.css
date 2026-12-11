@@ -118,9 +118,17 @@ a:hover {
 
 /* Title & year, joined by a line of dots. */
 .entry-line {
-	display: flex;
-	align-items: baseline;
-	gap: 0.4em;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 0.4em;
+	align-items: last baseline;
+}
+
+.entry-head {
+	position: relative;
+	overflow: hidden;
+	/* Keeps at least this much room for dots after the last word. */
+	padding-right: 2em;
 }
 
 .entry-title {
@@ -129,14 +137,13 @@ a:hover {
 }
 
 .leader {
-	flex: 1;
-	min-width: 2em;
-	overflow: hidden;
-	white-space: nowrap;
 	color: #b8a893;
 }
 
 .leader::before {
+	position: absolute;
+	padding-left: 0.4em;
+	white-space: nowrap;
 	content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";
 }
 
