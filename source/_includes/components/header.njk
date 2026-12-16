@@ -10,5 +10,11 @@
       {% endfor %}
     </ul>
   </nav>
+  {# Fetch the other sections' large images at idle time, so they are already cached on arrival. #}
+  {% for link in site.navLinks %}
+    {% if link.prefetch and link.url != page.url %}
+      <link rel="prefetch" href="{{ link.prefetch }}" as="image">
+    {% endif %}
+  {% endfor %}
   {% endif %}
 </header>
