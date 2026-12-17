@@ -1,4 +1,5 @@
 {
   "layout": "buddha_work.njk",
-  "permalink": "/mind/{{ page.fileSlug }}/"
+  "permalink": "/mind/{{ page.fileSlug }}/",
+  "description": "A text collected in The Work of the Mind."
 }

@@ -8,7 +8,7 @@
   "navLinks": [
     { "text": "Home", "url": "/" },
     { "text": "About", "url": "/about/", "prefetch": "/assets/monkey.webp" },
-    { "text": "Notebook", "url": "/notebook/", "prefetch": "/assets/planets.png" },
+    { "text": "Notebook", "url": "/notebook/", "prefetch": "/assets/planets-1000.webp" },
     { "text": "Knowledge", "url": "/knowledge/" },
     { "text": "Bookshelf", "url": "/bookshelf/" },
     { "text": "The Mind", "url": "/mind/", "prefetch": "/assets/buddha.webp" }

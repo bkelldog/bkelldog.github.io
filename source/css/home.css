@@ -15,6 +15,12 @@ a:hover {
 	text-decoration: underline;
 }
 
+h1 {
+	font-size: 1.35rem;
+	font-weight: normal;
+	margin: 0 0 0.9em;
+}
+
 img {
 	display: block;
 	height: auto;

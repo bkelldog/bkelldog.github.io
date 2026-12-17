@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ site.title }}</title>
+    {# fullTitle wins as written. Otherwise title or name, then the site title. #}
+    {%- set pageTitle = fullTitle or (title and (title ~ " | " ~ site.author)) or (name and (name ~ " | " ~ site.author)) or site.title %}
+    {%- set pageDescription = description or site.description %}
+    {%- set canonicalUrl = site.baseUrl ~ page.url %}
+    {%- set socialImage = site.baseUrl ~ "/assets/hyperbola-og.jpg" %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    <link rel="canonical" href="{{ canonicalUrl }}">
     {% if embedCSS %}
     {% inlineCSS "global.css", "header.css", css %}
     {% else %}
@@ -12,19 +19,54 @@
     <link rel="icon" type="image/svg+xml" href="{{ site.favicon }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ site.favicon }}">
 
-    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:title" content="{{ pageTitle }}">
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.description }}">
-    <meta property="og:image" content="https://willkelly.dev/assets/hyperbola-on-white.png">
-    <meta property="og:url" content="https://willkelly.dev">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:image" content="{{ socialImage }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ canonicalUrl }}">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="{{ site.socialMedia.twitterHandle }}">
-    <meta name="twitter:title" content="{{ site.title }}">
+    <meta name="twitter:title" content="{{ pageTitle }}">
     <meta name="twitter:creator" content="{{ site.author }}">
-    <meta name="twitter:description" content="{{ site.description }}">
-    <meta name="twitter:image" content="https://willkelly.dev/assets/hyperbola-on-white.png">
+    <meta name="twitter:description" content="{{ pageDescription }}">
+    <meta name="twitter:image" content="{{ socialImage }}">
+
+    {%- if page.url == "/" or page.url == "/about/" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "{{ site.baseUrl }}/#will-kelly",
+      "name": "{{ site.author }}",
+      "jobTitle": "RF and hardware engineer",
+      "description": "RF and hardware engineer in Brooklyn, New York, and founder of Imbas Technologies LLC.",
+      "url": "{{ site.baseUrl }}/",
+      "email": "mailto:will@imbas.tech",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brooklyn",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Imbas Technologies LLC",
+        "url": "https://imbas.tech",
+        "founder": { "@id": "{{ site.baseUrl }}/#will-kelly" }
+      },
+      "sameAs": [
+        "{{ site.socialMedia.github }}",
+        "{{ site.socialMedia.linkedIn }}",
+        "{{ site.socialMedia.twitter }}",
+        "https://imbas.tech"
+      ]
+    }
+    </script>
+    {%- endif %}
 
     {% block head %}{% endblock %}
 
