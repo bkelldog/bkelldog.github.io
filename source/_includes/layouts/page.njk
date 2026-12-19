@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    {# fullTitle wins as written. Otherwise title or name, then the site title. #}
     {%- set pageTitle = fullTitle or (title and (title ~ " | " ~ site.author)) or (name and (name ~ " | " ~ site.author)) or site.title %}
     {%- set pageDescription = description or site.description %}
     {%- set canonicalUrl = site.baseUrl ~ page.url %}
