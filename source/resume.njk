@@ -2,6 +2,8 @@
 layout: page.njk
 css: resume.css
 script: resume.js
+title: Resume
+description: Resume of Will Kelly, hardware engineer.
 ---
 
 {% include "components/header.njk" %}
@@ -204,20 +206,20 @@ script: resume.js
 	<div class="social-media-icons">
 		{% if socialMedia.instagram %}
 		<a href="{{ socialMedia.instagram }}" target="_blank">
-			<img width="24" height="24" src="/assets/instagram.svg" alt="instagram-"/></a>
+			<img width="24" height="24" src="/assets/instagram.svg" alt="Will Kelly on Instagram"/></a>
 		{% endif %}
 		{% if socialMedia.github %}
 		<a href="{{ socialMedia.github }}" target="_blank">
-			<img width="24" height="24" src="/assets/github.svg" alt="github"/></a>
+			<img width="24" height="24" src="/assets/github.svg" alt="Will Kelly on GitHub"/></a>
 		{% endif %}
 		{% if socialMedia.linkedIn %}
 		<a href="{{ socialMedia.linkedIn }}" target="_blank">
-			<img width="24" height="24" src="/assets/linkedin.svg" alt="linkedin"/></a>
+			<img width="24" height="24" src="/assets/linkedin.svg" alt="Will Kelly on LinkedIn"/></a>
 		{% endif %}
 		{% if socialMedia.telegram %}
 		<div class="tooltip-wrapper">
 		  <a href="{{ socialMedia.telegram }}" target="_blank">
-		    <img width="24" height="24" src="/assets/telegram.svg" alt="telegram"/>
+		    <img width="24" height="24" src="/assets/telegram.svg" alt="Will Kelly on Telegram"/>
 		  </a>
 		  <span class="tooltip">Text me.</span>
 		</div>

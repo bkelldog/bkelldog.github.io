@@ -1,3 +1,4 @@
 {
-  "layout": "buddha.njk"
+  "layout": "buddha.njk",
+  "description": "A figure collected in The Work of the Mind."
 }
